@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microscope Timeline Visualizer</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #232733;
+    --border: #2e3344;
+    --text: #c9cdd8;
+    --text-dim: #6b7280;
+    --accent-light: #22c55e;
+    --accent-dark: #ef4444;
+    --accent: #818cf8;
+    --accent-dim: rgba(129, 140, 248, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  #app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  header .big-picture {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    font-style: italic;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Upload Area */
+  #error-banner {
+    display: none;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+  #error-banner strong { color: #ef4444; }
+  #upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--surface);
+    margin-bottom: 2rem;
+  }
+
+  #upload-zone:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+  }
+
+  #upload-zone.drag-over {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  #upload-zone svg {
+    width: 48px;
+    height: 48px;
+    stroke: var(--text-dim);
+    margin-bottom: 1rem;
+  }
+
+  #upload-zone p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+
+  #upload-zone .browse {
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  #file-input { display: none; }
+
+  /* Stats Bar */
+  #stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .stat-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .stat-group .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .stat-group .value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 30px;
+    background: var(--border);
+  }
+
+  /* Palette Section */
+  #palette-section {
+    margin-bottom: 2rem;
+    padding: 1.25rem;
+    background: var(--surface);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  #palette-section h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 0.75rem;
+  }
+
+  .palette-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .palette-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .palette-tag.yes {
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--accent-light);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+  }
+
+  .palette-tag.no {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--accent-dark);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+  }
+
+  .palette-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .palette-tag.yes .palette-dot { background: var(--accent-light); }
+  .palette-tag.no .palette-dot { background: var(--accent-dark); }
+
+  /* Timeline */
+  #timeline {
+    position: relative;
+  }
+
+  .timeline-line {
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  /* Period */
+  .period {
+    position: relative;
+    margin-bottom: 1.5rem;
+    z-index: 1;
+  }
+
+  .period-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .period-header:hover {
+    background: var(--surface2);
+  }
+
+  .period-toggle {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .period.open .period-toggle {
+    transform: rotate(90deg);
+  }
+
+  .period-toggle svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--text-dim);
+  }
+
+  .period-marker {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid;
+    flex-shrink: 0;
+  }
+
+  .period-marker.light { border-color: var(--accent-light); background: rgba(34, 197, 94, 0.2); }
+  .period-marker.dark { border-color: var(--accent-dark); background: rgba(239, 68, 68, 0.2); }
+
+  .period-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .period-desc {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .period-meta {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .event-count {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.5rem;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-radius: 4px;
+  }
+
+  .tone-badge {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .tone-badge.light {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--accent-light);
+  }
+
+  .tone-badge.dark {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--accent-dark);
+  }
+
+  /* Period Body */
+  .period-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .period.open .period-body {
+    max-height: 10000px;
+  }
+
+  .period-body-inner {
+    padding: 0 0 0 3.5rem;
+    position: relative;
+  }
+
+  /* Events */
+  .event {
+    margin-bottom: 0.75rem;
+  }
+
+  .event-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .event-header:hover {
+    background: #2a2f3e;
+    border-color: #3d4460;
+  }
+
+  .event-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .event.open .event-icon {
+    transform: rotate(90deg);
+  }
+
+  .event-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--text-dim);
+  }
+
+  .event-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #e0e3ed;
+    flex: 1;
+  }
+
+  .event-by {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+
+  .event-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .event.open .event-body {
+    max-height: 10000px;
+  }
+
+  .event-body-inner {
+    padding: 0.75rem 0 0.5rem 2.5rem;
+  }
+
+  .event-description {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.65;
+    padding: 0.75rem 1rem;
+    background: rgba(129, 140, 248, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+  }
+
+  .event-description strong {
+    color: var(--text);
+  }
+
+  /* Scene */
+  .scene {
+    margin-bottom: 0.75rem;
+  }
+
+  .scene-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    background: linear-gradient(135deg, rgba(129, 140, 248, 0.08), rgba(129, 140, 248, 0.03));
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .scene-header:hover {
+    background: linear-gradient(135deg, rgba(129, 140, 248, 0.12), rgba(129, 140, 248, 0.06));
+    border-color: rgba(129, 140, 248, 0.35);
+  }
+
+  .scene-badge {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.5rem;
+    background: rgba(129, 140, 248, 0.2);
+    color: var(--accent);
+    border-radius: 4px;
+  }
+
+  .scene-question {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #e0e3ed;
+    flex: 1;
+  }
+
+  .scene-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .scene.open .scene-body {
+    max-height: 20000px;
+  }
+
+  .scene-body-inner {
+    padding: 0.75rem 0 0.5rem 2.5rem;
+  }
+
+  .scene-location {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 0.75rem;
+    padding: 0.4rem 0;
+  }
+
+  /* Dialogue */
+  .dialogue-line {
+    margin-bottom: 0.75rem;
+  }
+
+  .dialogue-speaker {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.15rem;
+  }
+
+  .dialogue-said {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.65;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .dialogue-played {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 0.2rem;
+  }
+
+  /* Answer */
+  .scene-answer {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: rgba(34, 197, 94, 0.06);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 8px;
+  }
+
+  .scene-answer-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .scene-answer-text {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* Player Stats */
+  #players-section {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    background: var(--surface);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  #players-section h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 0.75rem;
+  }
+
+  .player-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .player-card {
+    padding: 0.75rem 1rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .player-name {
+    font-weight: 600;
+    color: #fff;
+    font-size: 0.88rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .player-model {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .player-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .card-stat {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(129, 140, 248, 0.1);
+    color: var(--text-dim);
+  }
+
+  .card-stat.light {
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--accent-light);
+  }
+
+  .card-stat.dark {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--accent-dark);
+  }
+
+  /* No data */
+  .empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    #app { padding: 1rem; }
+    .period-body-inner { padding-left: 1rem; }
+    .event-body-inner, .scene-body-inner { padding-left: 1rem; }
+    .period-meta { gap: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="header" style="display:none">
+    <h1>🎭 Microscope Timeline</h1>
+    <div class="big-picture" id="big-picture"></div>
+  </header>
+
+  <div id="error-banner"></div>
+  <div id="upload-zone">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+    </svg>
+    <p>Drop a <span class="browse">microscope-save-*.json</span> file here, or click to browse</p>
+  </div>
+  <input type="file" id="file-input">
+
+  <div id="stats-bar" style="display:none"></div>
+  <div id="palette-section" style="display:none"></div>
+  <div id="timeline"></div>
+  <div id="players-section" style="display:none"></div>
+</div>
+
+<script>
+const uploadZone = document.getElementById('upload-zone');
+const fileInput = document.getElementById('file-input');
+const statsBar = document.getElementById('stats-bar');
+const paletteSection = document.getElementById('palette-section');
+const timeline = document.getElementById('timeline');
+const playersSection = document.getElementById('players-section');
+const header = document.getElementById('header');
+
+uploadZone.addEventListener('click', () => fileInput.click());
+uploadZone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  uploadZone.classList.add('drag-over');
+});
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  uploadZone.classList.remove('drag-over');
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files.length) handleFile(fileInput.files[0]);
+});
+
+function handleError(msg) {
+  const banner = document.getElementById('error-banner');
+  banner.style.display = 'block';
+  banner.innerHTML = `<strong>⚠️ ${msg}</strong>`;
+  uploadZone.style.display = 'block';
+}
+
+function handleFile(file) {
+  uploadZone.style.display = 'none';
+  const banner = document.getElementById('error-banner');
+  banner.style.display = 'none';
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    let raw = e.target.result;
+
+    // Strip UTF-8 BOM if present
+    if (raw.charCodeAt(0) === 0xFEFF) {
+      raw = raw.slice(1);
+    }
+
+    // Try to fix common issues before giving up
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (parseErr) {
+      // Try removing trailing commas (object after last element)
+      let fixed = raw;
+      fixed = fixed.replace(/,\s*([\]}])/g, '$1');
+      // Try removing trailing commas in arrays
+      fixed = fixed.replace(/,\s*\]/g, ']');
+      // Try removing trailing commas in objects
+      fixed = fixed.replace(/,\s*\}/g, '}');
+      try {
+        data = JSON.parse(fixed);
+      } catch (finalErr) {
+        handleError(`Failed to parse the file as JSON.<br><br>File: ${esc(file.name)} (${file.size} bytes)<br>Error: <code>${parseErr.message}</code><br><br>If this is a Microscope save file, it may have trailing commas or other syntax issues that need manual fixing.`);
+        return;
+      }
+    }
+
+    if (!data || typeof data !== 'object') {
+      handleError('The file does not contain a valid object.');
+      return;
+    }
+
+    if (!data.cards || !Array.isArray(data.cards)) {
+      handleError('This file is missing a <code>cards</code> array. It does not look like a Microscope save file.');
+      return;
+    }
+
+    try {
+      renderTimeline(data);
+    } catch (renderErr) {
+      handleError(`Render failed: <code>${renderErr.message}</code>`);
+      console.error(renderErr);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function renderTimeline(data) {
+  uploadZone.style.display = 'none';
+  header.style.display = 'block';
+  statsBar.style.display = 'flex';
+  paletteSection.style.display = 'block';
+  playersSection.style.display = 'block';
+
+  // Header
+  if (data.bigPicture) {
+    document.getElementById('big-picture').textContent = data.bigPicture;
+  }
+
+  // Stats bar
+  const cards = data.cards || [];
+  const periods = cards.filter(c => c.type === 'period');
+  const events = cards.filter(c => c.type === 'event');
+  const scenes = cards.filter(c => c.type === 'scene');
+  const rounds = [...new Set(cards.map(c => c.round).filter(r => r != null))];
+
+  statsBar.innerHTML = `
+    <div class="stat-group">
+      <span class="label">Periods</span>
+      <span class="value">${periods.length}</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-group">
+      <span class="label">Events</span>
+      <span class="value">${events.length}</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-group">
+      <span class="label">Scenes</span>
+      <span class="value">${scenes.length}</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-group">
+      <span class="label">Round</span>
+      <span class="value">${data.round ?? '?'}</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-group">
+      <span class="label">Lens</span>
+      <span class="value">${(data.focus && data.focus.text) ? '"' + data.focus.text + '"' : '—'}</span>
+    </div>
+  `;
+
+  // Palette
+  if (data.palette && data.palette.length) {
+    paletteSection.innerHTML = `
+      <h3>World Palette</h3>
+      <div class="palette-items">
+        ${data.palette.map(p => `
+          <span class="palette-tag ${p.type}">
+            <span class="palette-dot"></span>
+            ${esc(p.text)}
+          </span>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  // Timeline
+  timeline.innerHTML = '';
+  const timelineLine = document.createElement('div');
+  timelineLine.className = 'timeline-line';
+  timeline.appendChild(timelineLine);
+
+  // Sort periods by order (setup periods get 0, others get 1000000)
+  const sortedPeriods = [...periods].sort((a, b) => {
+    if (a.order === 0 && b.order === 0) return 0;
+    if (a.order === 0) return -1;
+    if (b.order === 0) return 1;
+    return (a.order || 0) - (b.order || 0);
+  });
+
+  sortedPeriods.forEach((period, pIdx) => {
+    const periodEl = document.createElement('div');
+    periodEl.className = 'period';
+
+    const childEvents = [...events.filter(e => e.parentId === period.id)].sort((a, b) => (a.order || 0) - (b.order || 0));
+    const childScenes = scenes.filter(s => {
+      const ev = events.find(e => e.id === s.parentId);
+      return ev && ev.parentId === period.id;
+    });
+
+    const lightEvents = childEvents.filter(e => e.tone === 'light');
+    const darkEvents = childEvents.filter(e => e.tone === 'dark');
+    const lightScenes = childScenes.filter(s => s.tone === 'light');
+    const darkScenes = childScenes.filter(s => s.tone === 'dark');
+
+    const desc = period.description ? `<div class="period-desc">${esc(period.description)}</div>` : '';
+
+    periodEl.innerHTML = `
+      <div class="period-header" data-period="${period.id}">
+        <div class="period-toggle">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
+        </div>
+        <div class="period-marker ${period.tone}"></div>
+        <div>
+          <div class="period-title">${esc(period.name)}</div>
+          ${desc}
+        </div>
+        <div class="period-meta">
+          ${childScenes.length ? `<span class="event-count">${childEvents.length} event${childEvents.length!==1?'s':''} · ${childScenes.length} scene${childScenes.length!==1?'s':''}</span>` :
+            `<span class="event-count">${childEvents.length} event${childEvents.length!==1?'s':''}</span>`}
+          <span class="tone-badge ${period.tone}">${period.tone === 'light' ? '☀ Light' : '◑ Dark'}</span>
+        </div>
+      </div>
+      <div class="period-body">
+        <div class="period-body-inner">
+          ${childEvents.map(ev => renderEvent(ev, scenes)).join('')}
+        </div>
+      </div>
+    `;
+
+    periodEl.querySelector('.period-header').addEventListener('click', () => {
+      periodEl.classList.toggle('open');
+    });
+
+    // Event delegation for event toggle
+    periodEl.querySelector('.period-body-inner').addEventListener('click', (e) => {
+      const eventToggle = e.target.closest('[data-event-toggle]');
+      if (eventToggle) {
+        const eventId = eventToggle.getAttribute('data-event-toggle');
+        const eventEl = periodEl.querySelector(`.event[data-event-id="${eventId}"]`);
+        if (eventEl) eventEl.classList.toggle('open');
+      }
+      // Event delegation for scene toggle
+      const sceneToggle = e.target.closest('[data-scene-toggle]');
+      if (sceneToggle) {
+        const eventId = sceneToggle.getAttribute('data-scene-toggle');
+        const eventEl = periodEl.querySelector(`.event[data-event-id="${eventId}"]`);
+        if (eventEl) {
+          const sceneEl = eventEl.querySelector('.scene');
+          if (sceneEl) sceneEl.classList.toggle('open');
+        }
+      }
+    });
+
+    timeline.appendChild(periodEl);
+  });
+
+  // Players
+  if (data.players && data.players.length) {
+    playersSection.innerHTML = `
+      <h3>Players</h3>
+      <div class="player-stats">
+        ${data.players.map(p => {
+          const stats = p.stats || {};
+          return `
+            <div class="player-card">
+              <div class="player-name">${esc(p.name)} ${p.isHuman ? '👤' : (p.personality ? `(${esc(p.personality)})` : '')}</div>
+              ${p.model ? `<div class="player-model">Model: ${esc(p.model.modelId || p.model.displayName || p.model.provider)}</div>` : ''}
+              <div class="player-cards">
+                <span class="card-stat">${stats.cardsCreated || 0} created</span>
+                <span class="card-stat light">${stats.lightCards || 0} light</span>
+                <span class="card-stat dark">${stats.darkCards || 0} dark</span>
+                <span class="card-stat">${stats.scenes || 0} scene${stats.scenes!==1?'s':''}</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+}
+
+function renderEvent(event, allScenes) {
+  const scenes = allScenes.filter(s => s.parentId === event.id);
+  const hasScenes = scenes.length > 0;
+  const scene = hasScenes ? scenes[0] : null;
+
+  let dialogueHTML = '';
+  let answerHTML = '';
+  let charactersHTML = '';
+  let locationHTML = '';
+
+  if (hasScenes && scene) {
+    if (scene.characters && scene.characters.length) {
+      charactersHTML = `
+        <div style="margin-bottom:0.6rem; padding: 0.5rem 0.75rem; background: rgba(129,140,248,0.04); border:1px solid var(--border); border-radius:6px;">
+          <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-dim);">Characters</span>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.35rem;">
+            ${scene.characters.map(c => `
+              <span style="font-size:0.78rem; color:var(--accent);">
+                ${esc(c.name)}${c.playedBy ? ` <span style="color:var(--text-dim);">→ ${esc(c.playedBy)}</span>` : ''}${c.description ? `<span style="color:var(--text-dim); font-style:italic; font-size:0.72rem;"> — ${esc(c.description)}</span>` : ''}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    if (scene.dialogue && scene.dialogue.length) {
+      dialogueHTML = scene.dialogue.map(d => `
+        <div class="dialogue-line">
+          <div class="dialogue-speaker">${esc(d.character)}</div>
+          <div class="dialogue-said">${esc(d.text)}</div>
+          <div class="dialogue-played">played by ${esc(d.playedBy)}</div>
+        </div>
+      `).join('');
+    }
+
+    if (scene.answer) {
+      answerHTML = `
+        <div class="scene-answer">
+          <div class="scene-answer-label">Answer</div>
+          <div class="scene-answer-text">${esc(scene.answer)}</div>
+        </div>
+      `;
+    }
+
+    locationHTML = scene.location ? `<div class="scene-location">📍 ${esc(scene.location)}</div>` : '';
+  }
+
+  let scenesHTML = '';
+  if (hasScenes && scene) {
+    scenesHTML = `
+      <div class="scene" data-event="${event.id}">
+        <div class="scene-header" data-scene-toggle="${event.id}">
+          <span class="scene-badge">
+            scene
+            ${scene.dialogue ? `(${scene.dialogue.length} lines)` : ''}
+            ${scene.answer ? ` · answered` : ''}
+          </span>
+          <span class="scene-question">${esc(scene.question)}</span>
+        </div>
+        <div class="scene-body">
+          <div class="scene-body-inner">
+            ${charactersHTML}${locationHTML}${dialogueHTML}${answerHTML}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="event" data-event-id="${event.id}">
+      <div class="event-header" data-event-toggle="${event.id}">
+        <div class="event-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
+        </div>
+        <span class="event-name">${esc(event.name)}</span>
+        <span class="tone-badge ${event.tone}">${event.tone === 'light' ? '☀' : '◑'}</span>
+        <span class="event-by">${esc(event.createdBy || '')}</span>
+      </div>
+      <div class="event-body">
+        <div class="event-body-inner">
+          <div class="event-description">${formatDesc(event.description)}</div>
+          ${scenesHTML}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function esc(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function formatDesc(desc) {
+  if (!desc) return '';
+  // Keep **bold** as <strong>
+  let html = esc(desc);
+  html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  return html;
+}
+</script>
+</body>
+</html>

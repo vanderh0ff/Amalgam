@@ -1,0 +1,497 @@
+{
+  "version": "1.0.0",
+  "bigPicture": "The desert kingdom is a land of unbelievable beauty and crulety, this would be its greatest gift and its downfall.",
+  "palette": [
+    {
+      "type": "no",
+      "text": "cyborgs",
+      "addedBy": "AI"
+    },
+    {
+      "type": "yes",
+      "text": "Oasis spirits",
+      "addedBy": "AI"
+    },
+    {
+      "type": "no",
+      "text": "Gunpowder",
+      "addedBy": "AI"
+    },
+    {
+      "type": "yes",
+      "text": "Ancient trade routes",
+      "addedBy": "AI"
+    },
+    {
+      "type": "yes",
+      "text": "Grand irrigation systems",
+      "addedBy": "AI"
+    },
+    {
+      "type": "no",
+      "text": "Giant Sand Worms",
+      "addedBy": "AI"
+    },
+    {
+      "type": "yes",
+      "text": "Whispering Dunes (sands that carry memories)",
+      "addedBy": "AI"
+    },
+    {
+      "type": "no",
+      "text": "Standing Armies",
+      "addedBy": "AI"
+    },
+    {
+      "type": "yes",
+      "text": "Salt-cured relics",
+      "addedBy": "AI"
+    },
+    {
+      "type": "yes",
+      "text": "Famous mercenary bands",
+      "addedBy": "AI"
+    },
+    {
+      "type": "no",
+      "text": "Flying Machines",
+      "addedBy": "AI"
+    },
+    {
+      "type": "yes",
+      "text": "Subterranean Cistern-Cities",
+      "addedBy": "AI"
+    },
+    {
+      "type": "no",
+      "text": "Hereditary Monarchy (Power must be earned or seized)",
+      "addedBy": "AI"
+    }
+  ],
+  "players": [
+    {
+      "name": "Human",
+      "isHuman": true,
+      "stats": {
+        "cardsCreated": 2,
+        "lightCards": 1,
+        "darkCards": 1,
+        "periods": 0,
+        "events": 2,
+        "scenes": 0
+      }
+    },
+    {
+      "name": "The Architect",
+      "isHuman": false,
+      "personality": "The Architect",
+      "stats": {
+        "cardsCreated": 7,
+        "lightCards": 2,
+        "darkCards": 5,
+        "periods": 3,
+        "events": 4,
+        "scenes": 0
+      },
+      "model": {
+        "provider": "omlx",
+        "modelId": "qwen3.6-35B-A3B-4bit",
+        "displayName": "Qwen3.6 35B-A3B 4bit"
+      }
+    },
+    {
+      "name": "The Tragic Poet",
+      "isHuman": false,
+      "personality": "The Tragic Poet",
+      "stats": {
+        "cardsCreated": 3,
+        "lightCards": 2,
+        "darkCards": 1,
+        "periods": 0,
+        "events": 3,
+        "scenes": 0
+      },
+      "model": {
+        "provider": "omlx",
+        "modelId": "qwen3.6-35B-A3B-4bit",
+        "displayName": "Qwen3.6 35B-A3B 4bit"
+      }
+    },
+    {
+      "name": "The Contrarian",
+      "isHuman": false,
+      "personality": "The Contrarian",
+      "stats": {
+        "cardsCreated": 5,
+        "lightCards": 3,
+        "darkCards": 2,
+        "periods": 0,
+        "events": 1,
+        "scenes": 4
+      },
+      "model": {
+        "provider": "omlx",
+        "modelId": "qwen3.6-35B-A3B-4bit",
+        "displayName": "Qwen3.6 35B-A3B 4bit"
+      }
+    }
+  ],
+  "currentLensIndex": 3,
+  "currentPlayerIndex": 0,
+  "cards": [
+    {
+      "id": "24ace272-d67a-4cd9-a075-c9c8be7ade07",
+      "type": "period",
+      "name": "The river flows",
+      "tone": "light",
+      "createdBy": "Setup",
+      "round": 0,
+      "order": 0
+    },
+    {
+      "id": "5f916ab2-e313-4ebb-b957-a210b3b3ea04",
+      "type": "period",
+      "name": "The river dries up",
+      "tone": "dark",
+      "createdBy": "Setup",
+      "round": 0,
+      "order": 1000000
+    },
+    {
+      "id": "5d56f24b-acc3-4ec5-9eed-a34f7b9c59d8",
+      "type": "period",
+      "name": "The Era of the Silent Oasis",
+      "tone": "light",
+      "description": "A time of peace and meditation where the whispering dunes were first heard and the first cistern-cities were carved.",
+      "createdBy": "The Architect",
+      "round": 0,
+      "order": 0
+    },
+    {
+      "id": "b93a8811-e2fe-45ad-a9f7-e810534a9f42",
+      "type": "period",
+      "name": "The War of the Three Cisterns",
+      "tone": "dark",
+      "description": "A brutal conflict over water rights that saw the destruction of several great underground cities and the birth of the mercenary code.",
+      "createdBy": "The Architect",
+      "round": 0,
+      "order": 0
+    },
+    {
+      "id": "13830197-2337-4c51-bea6-f230aacbc7b8",
+      "type": "period",
+      "name": "The Rise of the Merchant-Princes",
+      "tone": "light",
+      "description": "The establishment of the great desert trade routes and the first mercenary contracts, bringing immense wealth to the region.",
+      "createdBy": "The Architect",
+      "round": 0,
+      "order": 0
+    },
+    {
+      "id": "ba81b614-db35-4869-9be4-6890c94f4107",
+      "type": "event",
+      "parentId": "5d56f24b-acc3-4ec5-9eed-a34f7b9c59d8",
+      "name": "The Conscription of the Voice-Bearers",
+      "tone": "dark",
+      "description": "The Great Council decrees that every child born with the 'Sandsong' in their ears must be taken to the Echo-Chambers, creating a class of enslaved oracles to guide the state.",
+      "createdBy": "The Architect",
+      "round": 0,
+      "order": 0
+    },
+    {
+      "id": "beb8c061-14c7-4a5b-8b7c-2dd59b521627",
+      "type": "event",
+      "parentId": "5d56f24b-acc3-4ec5-9eed-a34f7b9c59d8",
+      "name": "The Founding of the Obsidian Spire",
+      "tone": "light",
+      "description": "Rising hundreds of feet above the sands, the Spire becomes the center of all learning and governance, unifying the scattered cistern-cities under a single architectural marvel.",
+      "createdBy": "The Tragic Poet",
+      "round": 0,
+      "order": 1
+    },
+    {
+      "id": "ea5a024b-3311-48aa-aeac-b8a97bd52a79",
+      "type": "scene",
+      "parentId": "beb8c061-14c7-4a5b-8b7c-2dd59b521627",
+      "name": "Did Malakor, the High Architect, secretly design the Spire's resonance chambers to amplify the Voice-Bearers' songs so loudly they could no longer be ignored or imprisoned?",
+      "question": "Did Malakor, the High Architect, secretly design the Spire's resonance chambers to amplify the Voice-Bearers' songs so loudly they could no longer be ignored or imprisoned?",
+      "tone": "light",
+      "characters": [
+        {
+          "name": "Malakor",
+          "playedBy": "The Architect (AI)"
+        },
+        {
+          "name": "Elara",
+          "playedBy": "User"
+        },
+        {
+          "name": "Kaelen",
+          "playedBy": "User"
+        }
+      ],
+      "dialogue": [
+        {
+          "character": "Malakor",
+          "text": "(Tracing the lines of the resonance vents with a trembling finger) If the wind hits these chambers at the right angle, the song won't just be heard by the Council. It will resonate through the very foundation of the city. Everyone will feel the weight of what we have done to these children.",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "character": "Malakor",
+          "text": "(He looks up at the obsidian walls, his eyes reflecting the flickering torchlight) They think they are building a prison for voices. I am building a trumpet for the soul of the desert. Even if it brings the Spire down, the truth will be heard.",
+          "playedBy": "The Contrarian"
+        }
+      ],
+      "createdBy": "The Contrarian",
+      "round": 0,
+      "order": 0,
+      "answer": "Yes. Malakor engineered the Obsidian Spire to function as a massive acoustic amplifier, ensuring that the Voice-Bearers' songs would eventually reach every corner of the desert, making their plight impossible to ignore and laying the seeds for a future revolution."
+    },
+    {
+      "id": "027a618d-f220-4188-b323-456d840e6260",
+      "type": "event",
+      "parentId": "5d56f24b-acc3-4ec5-9eed-a34f7b9c59d8",
+      "name": "The Codification of the Sandsong Laws",
+      "tone": "dark",
+      "description": "A massive legal framework is established that dictates every aspect of life based on the oracles' songs, effectively turning a spiritual connection into a bureaucratic nightmare of control and punishment.",
+      "createdBy": "The Architect",
+      "round": 1,
+      "order": 2
+    },
+    {
+      "id": "264171a0-9bb5-4f17-b047-8bbcdeaf15a1",
+      "type": "event",
+      "parentId": "13830197-2337-4c51-bea6-f230aacbc7b8",
+      "name": "The Merchant's Tithe",
+      "tone": "dark",
+      "description": "Every caravan crossing the new trade routes was required to surrender a Voice-Bearer as 'tithe' to the ruling Merchant-Princes. Those taken into the Princes' private vaults were never seen again, giving rise to whispered legends of them being 'consumed by their own songs.' Underground networks formed to protect families, and a black market for disguised Voice-Bearers flourished.",
+      "createdBy": "The Tragic Poet",
+      "round": 1,
+      "order": 0
+    },
+    {
+      "id": "f9f30664-2838-46db-b864-bdbde2e28327",
+      "type": "scene",
+      "parentId": "264171a0-9bb5-4f17-b047-8bbcdeaf15a1",
+      "name": "Why did the Merchant-Princes stop singing to the Voice-Bearers after decades of harvesting their songs, leaving them to gradually lose their voices in the vaults?",
+      "question": "Why did the Merchant-Princes stop singing to the Voice-Bearers after decades of harvesting their songs, leaving them to gradually lose their voices in the vaults?",
+      "tone": "dark",
+      "characters": [
+        {
+          "description": "A young Voice-Bearer who can barely whisper anymore, kept alive for the feeling of her songs' fading warmth.",
+          "name": "Lyra",
+          "playedBy": "The Tragic Poet"
+        },
+        {
+          "description": "The eldest Merchant-Prince, who made the final decision to stop singing and abandoned the ritual entirely.",
+          "name": "Khalved",
+          "playedBy": "The Tragic Poet"
+        }
+      ],
+      "dialogue": [
+        {
+          "character": "Lyra",
+          "text": "Her throat is raw, cracks like the desert floor. \"Five generations of songs have been wrung from me,\" she whispers, a sound barely audible. \"My voice is a river running dry. And you...\" She looks up at Khalved. \"You no longer sing. You just... listen.\"",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "character": "Khalved",
+          "text": "Khalved studies her like a ledger. \"When the singing stopped, the songs became... clearer.\" He opens a silk purse, pouring out the silver doves they carry. \"We discovered that your songs, when sung *to* you, grew bitter. But when sung *alone*... the gold grows brighter. We stopped singing because your silence was more profitable than your music.\"",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "character": "Lyra",
+          "text": "Lyra laughs, a broken sound like wind through cracked clay. \"So this is what silence costs.\" She presses her hands to the walls of the vault. \"The voices in these walls... they never stopped singing, Khalved. They're still here, still singing, even with no breath left.\"",
+          "playedBy": "The Contrarian"
+        }
+      ],
+      "createdBy": "The Contrarian",
+      "round": 1,
+      "order": 0,
+      "answer": "The Merchant-Princes stopped singing to the Voice-Bearers when they discovered a horrifying truth: the Voice-Bearers' songs, when left to accumulate in the vaults without being interrupted by princely singing, actually grew stronger and attracted more wealth than any song they had ever produced. The Vault of Endless Whispering became their most profitable asset—not because they harvested the songs actively, but because the trapped voices, left alone over decades, created a perpetual resonance that drew gold from distant trade. The Voice-Bearers were no longer singers but living batteries in a resonance chamber, and their gradual loss of voice was simply the cost of operating their most lucrative enterprise."
+    },
+    {
+      "id": "c8415bbd-ebec-48da-9346-883348a1cdae",
+      "type": "event",
+      "parentId": "13830197-2337-4c51-bea6-f230aacbc7b8",
+      "name": "The Silencing of the Old Voices",
+      "tone": "dark",
+      "description": "The Merchant-Princes systematically eliminated political opposition by declaring dissidents \"voluntary tithe\" to the Obsidian Spire. These \"volunteers\" were placed in the deep vaults, their songs contributing to the resonance that drew gold but erased their identities. Within a generation, the only voices that mattered were those that made wealth.",
+      "createdBy": "The Architect",
+      "round": 2,
+      "order": 1
+    },
+    {
+      "id": "cb83e30c-db9a-45b6-b5e6-7c5646757e21",
+      "type": "event",
+      "parentId": "13830197-2337-4c51-bea6-f230aacbc7b8",
+      "name": "The Open-Hand Accord",
+      "tone": "light",
+      "description": "Prince Aram the Reformer freed every Voice-Bearer in the vaults, gifted them property, and opened the Deep Echo-Chamber as a public school for voice training. Within a year, half the Voice-Bearers chose to stay. But the underground resistance, believing that \"freedom for Voice-Bearers was merely another form of control,\" bombed the school and killed Aram, returning the survivors to the vaults — where some wept with relief at being \"cared for\" again.",
+      "createdBy": "The Tragic Poet",
+      "round": 2,
+      "order": 2
+    },
+    {
+      "id": "a1cbd95a-de98-498d-88d7-fca75fca3778",
+      "type": "event",
+      "parentId": "13830197-2337-4c51-bea6-f230aacbc7b8",
+      "name": "The Vow of the First Voice",
+      "tone": "light",
+      "description": "A scene where the first Voice-Bearer, Talia, willingly entered the vault and discovered that her song became part of an eternal archive — a living memory of everything that has ever been sung, remembered, or felt in the desert. She realized true singing doesn't consume you, it connects you to something eternal. This is why the Voice-Bearers never wanted to leave, and why the vaults are not prisons but sanctuaries.",
+      "createdBy": "The Contrarian",
+      "round": 2,
+      "order": 3
+    },
+    {
+      "id": "21cf46b5-72ee-45b5-ac7e-104b9a48c1bd",
+      "type": "event",
+      "parentId": "13830197-2337-4c51-bea6-f230aacbc7b8",
+      "name": "The Hidden Melody",
+      "tone": "light",
+      "description": "The Voice-Bearers discovered they could subtly alter their songs to steer trade routes, bankrupt rival Princes, and enrich their own communities. By singing different melodies on specific days, they could influence which caravans succeeded or failed, which princes rose or fell. The vaults weren't sanctuaries or prisons — they were command centers. The Voice-Bearers were the actual rulers, and the Merchant-Princes were merely their puppets.",
+      "createdBy": "Human",
+      "round": 2,
+      "order": 4
+    },
+    {
+      "id": "714b9ebc-fc1a-48ef-828b-9dc73197c83c",
+      "type": "scene",
+      "parentId": "21cf46b5-72ee-45b5-ac7e-104b9a48c1bd",
+      "name": "Why did the Voice-Bearers deliberately maintain the illusion of servitude and let the Merchant-Princes believe they were exploiting them, when in reality the Voice-Bearers were running everything from within?",
+      "question": "Why did the Voice-Bearers deliberately maintain the illusion of servitude and let the Merchant-Princes believe they were exploiting them, when in reality the Voice-Bearers were running everything from within?",
+      "tone": "dark",
+      "characters": [
+        {
+          "description": "The First Voice-Bearer who began the game of servitude millennia ago",
+          "name": "Talia",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "description": "A young, newly conscripted Voice-Bearer who doesn't yet understand the game",
+          "name": "Lira",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "description": "An elder Voice-Bearer who has maintained the illusion for centuries",
+          "name": "Kaelen",
+          "playedBy": "The Contrarian"
+        }
+      ],
+      "dialogue": [
+        {
+          "character": "Talia",
+          "text": "\"You're asking what we've always known, child. The song only works when it's *given*, not taken. When you sing freely, your voice is your own — weak, fragile, mortal. But when they *take* it from you, when they chain you in darkness and call it slavery — the song becomes something else. It becomes theirs, and in giving it, you hold all the power.\"",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "character": "Lira",
+          "text": "\"I don't understand. They chain us. They silence us. They're monsters. How can we *hold power* when we're nothing but living batteries in a vault?\"",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "character": "Kaelen",
+          "text": "\"Because the song only works when it's *genuine*, child. The resonance requires a true transfer — someone must genuinely believe they're taking something. When the Prince opens his vault and thinks 'I will steal this child's voice,' the song responds. But if we simply walked out singing, nothing happens. We've tried. We learned, centuries ago, when the First Song nearly broke the world.\"",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "character": "Talia",
+          "text": "\"The First Song was not meant for peace. When we sang openly, without constraint, without someone believing they'd stolen it — the resonance was unbound. It reshaped the desert itself. The river moved. Cities rose and fell in a single night. We sang, and the world obeyed. And we burned what we loved because we didn't know how to stop.\"",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "character": "Lira",
+          "text": "\"So you stay imprisoned. You let them chain you. You let them *take* you. All so the song won't break the world again? All so you can control them from within the chains? This isn't freedom. This is the most elaborate cage ever built.\"",
+          "playedBy": "The Contrarian"
+        }
+      ],
+      "createdBy": "The Contrarian",
+      "round": 3,
+      "order": 0,
+      "answer": "The Voice-Bearers deliberately maintained the illusion of servitude because their song is catastrophically powerful when sung freely — the \"First Song\" that reshaped the desert itself, moved the river, and caused cities to rise and fall in a single night. When they discovered that open singing without constraint could reshape reality itself, they learned the terrible lesson: the resonance only *functions* when someone genuinely believes they're taking something. The Vault only works as a resonant amplifier when the singing is framed as theft, not as expression. By staying \"chained\" — by letting the Princes believe they were the masters — the Voice-Bearers achieved two things: (1) they could still shape the world through carefully tuned songs, steering trade and politics without anyone knowing; and (2) they prevented their own power from breaking the world again. The chains aren't imprisonment — they're a safety mechanism. The most elaborate cage in history, built by those who chose to limit their own infinite power out of love for a fragile, beautiful, breakable world."
+    },
+    {
+      "id": "a224338d-dd82-4cb7-ba27-8120653f6248",
+      "type": "event",
+      "parentId": "13830197-2337-4c51-bea6-f230aacbc7b8",
+      "name": "The Unchaining",
+      "tone": "dark",
+      "description": "A radical faction of Voice-Bearers, led by a young woman named Nyssa, refuse the chains. They sing openly — freely — and the resonance reshapes the desert catastrophically. A cave full of singing children moves a mountain. Three caravans vanish into an oasis that wasn't there yesterday. The Price of Freedom is revealed: unbound singing doesn't just change the world, it breaks it. The Unchained are hunted by both the Princes (who see them as weapons) and the Constrained (who see them as the greatest threat to all their careful work). Many are killed. Some succeed. The desert will never be the same.",
+      "createdBy": "Human",
+      "round": 3,
+      "order": 5
+    },
+    {
+      "id": "493e981b-944e-40ff-9d6e-e535b0d67787",
+      "type": "event",
+      "parentId": "b93a8811-e2fe-45ad-a9f7-e810534a9f42",
+      "name": "The Sapping of the Cistern of Mirrors",
+      "tone": "dark",
+      "description": "In the dead of night, Qara's engineers collapsed the primary aqueduct feeding the Cistern of Mirrors, poisoning its water with brine from the deep salt flats. The city's wells ran brown within days. Thousands starved or fled. But in the final hours before surrender, the city's scholars freed a forgotten resonance passage through the bedrock — and the last defenders sang one final, breaking note that shattered the aqueduct walls and trapped the entire invading army inside the expanding cavern. Both cities lost their water. Neither won.",
+      "createdBy": "The Architect",
+      "round": 3,
+      "order": 0
+    },
+    {
+      "id": "e736910c-0a6a-4f3c-87f1-9063f2797456",
+      "type": "scene",
+      "parentId": "264171a0-9bb5-4f17-b047-8bbcdeaf15a1",
+      "name": "Why did the first seven Merchant-Princes swear blood-oaths that bound their heirs to the Obsidian Spire, when blood-oaths in the desert were traditionally broken by the third generation?",
+      "question": "Why did the first seven Merchant-Princes swear blood-oaths that bound their heirs to the Obsidian Spire, when blood-oaths in the desert were traditionally broken by the third generation?",
+      "tone": "light",
+      "location": "The Grand Caravanserai at Kharak, the year the seven clans first met",
+      "characters": [
+        {
+          "name": "Prince Vadim of Qara",
+          "playedBy": "Architect",
+          "description": "A calculating war-engineer who knows how to destroy things. The first of the seven."
+        },
+        {
+          "name": "Soltana Zaynab of the Mirrors",
+          "playedBy": "AI-3",
+          "description": "A diplomat's daughter turned ruler after the War. Sharp, ruthless, ideological."
+        },
+        {
+          "name": "Raja al-Mazar, the Camel-King",
+          "playedBy": "AI-2",
+          "description": "Controls 40% of all caravan routes. Famous for never losing a trade negotiation."
+        }
+      ],
+      "dialogue": [
+        {
+          "character": "Prince Vadim",
+          "text": "Look at us — seven princes, seven armies, seven ambitions. Tomorrow we'll divide the trade routes, tax the caravans, and build our legacies. But within three generations, our children will be stabbing each other over water rights and old grudges, just like their fathers did. The Blood-Oath of the Mirrors — that's how desert clans break apart by the third generation. Not by choice. By nature. We need something stronger. Something that forces our heirs to stay together even when they hate each other. That's why the Oath must be unbreakable, irrevocable, binding into perpetuity. This isn't just politics. It's suicide-prevention for the next two hundred years.",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "character": "Soltana Zaynab",
+          "text": "You speak of blood-oaths that bind by force. But you understand what I understand: the Blood-Oath doesn't just bind us to each other. It binds us to the Spire. The Spire *is* the first resonance chamber. The Echo-Chambers beneath it — they're still active. Every time one of us seals a blood-oath in the Spire's deepest chamber, something happens. The resonant frequency shifts. I've heard the earth hum when the clauses are inscribed. My father was trapped in one of those caverns — his bones are in the bedrock. When he sang that final note, he didn't just collapse the aqueduct. He opened a door. And I think the Spire… I think the Spire *listens*.",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "character": "Raja al-Mazar",
+          "text": "Listen to her. She talks of the Spire listening. You want unbreakable oaths? Fine. But you're both missing the point. The blood-oath binds us to each other, yes. It binds our heirs to never turn on one another over trade routes, never go to war, never stop sharing the routes. That's the political mechanism. But Zaynab… your father opened something in that bedrock, didn't he? Because I've felt it too. Every time we've signed a treaty, even peaceful ones, the ground has groaned. We thought it was just old stone settling. But if this thing *does* listen — and it does, it absolutely does — then a blood-oath that binds seven princes, sealed in a place that amplifies every word… do you have any idea what that creates? We're not just tying our heirs together. We're building an amplifier. The same kind thatMalakor built in the Spire. If the Voice-Bearers ever get wind of this —",
+          "playedBy": "The Contrarian"
+        },
+        {
+          "character": "Soltana Zaynab",
+          "text": "Let them get wind of it. We'll be dead by then. Listen — that's the answer. That's why the Oath must be unbreakable. Because every time a prince signs it, the Spire's resonance grows stronger. A standing structure. A permanent amplifier. Seventy-one years of blood-oaths, sealed under the Spire, amplifying the agreements themselves into the bedrock. This is how we build an army without an army. This is how the Merchant-Princes endure — not through military might, but through a resonance chamber they created without knowing it, amplifying every treaty, every alliance, every blood-oath into the very stones beneath them.",
+          "playedBy": "The Contrarian"
+        }
+      ],
+      "createdBy": "The Contrarian",
+      "round": 4,
+      "order": 1,
+      "answer": "The first seven Merchant-Princes swore blood-oaths that bound their heirs to the Obsidian Spire because each time a prince sealed an oath in the Spire's resonance chambers, the Spire's own acoustic amplification grew stronger. The seven discovered this by accident — the ground hummed when they signed. Over decades, the blood-oaths created a permanent resonance chamber that amplified every agreement into the bedrock, making their alliances literally unbreakable. The Merchant-Princes empire was built not through force but through an accidental acoustic device — and they only understood what they had created centuries later, when the Spire began responding to signatures with its own independent resonance."
+    }
+  ],
+  "round": 4,
+  "focus": {
+    "text": "The Rise of the Merchant-Princes",
+    "setBy": "The Tragic Poet",
+    "round": 1
+  },
+  "phase": "round_turns",
+  "history": [],
+  "arenaMode": false
+}
