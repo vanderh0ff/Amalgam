@@ -162,8 +162,7 @@ function getBalanceNudge(balance: { light: number; dark: number; events: number;
 
 function getPlayerStats(state: GameState): Map<string, { cardsCreated: number; lightCards: number; darkCards: number }> {
   const stats = new Map<string, { cardsCreated: number; lightCards: number; darkCards: number }>();
-  const s = state.getState();
-  for (const p of s.players) {
+  for (const p of state.players) {
     if (p.isHuman) continue;
     stats.set(p.name, {
       cardsCreated: p.stats.cardsCreated,
@@ -185,24 +184,22 @@ function getPersonalityAction(personality: string): string {
 }
 
 function getCurrentPlayer(state: GameState): { name: string } | undefined {
-  const s = state.getState();
-  return s.players[s.currentPlayerIndex];
+  return state.players[state.currentPlayerIndex];
 }
 
 export function buildFocusPrompt(state: GameState): string {
-  const s = state.getState();
-  const isHuman = s.players[s.currentPlayerIndex]?.isHuman;
+  const isHuman = state.players[state.currentPlayerIndex]?.isHuman;
   const lensLabel = isHuman ? "You are the human Lens player" : "You are the Lens player";
 
   // Build a mini-timeline of the previous round for context
-  const cards = s.cards.filter(c => c.round === s.round || (s.round > 0 && !c.round))
+  const cards = state.cards.filter(c => c.round === state.round || (state.round > 0 && !c.round))
     .filter(c => c.createdBy !== "Setup")
     .sort((a, b) => a.order - b.order);
   const lastCardName = cards.length > 0 ? cards[cards.length - 1].name : "(no cards yet)";
-  const focusText = s.focus?.text || "(not yet set)";
+  const focusText = state.focus?.text || "(not yet set)";
 
   return `
-${lensLabel} for Round ${s.round}.
+${lensLabel} for Round ${state.round}.
 
 Your task: Set the Focus theme for this round.
 
