@@ -397,4 +397,149 @@ export function registerTools(pi: any, state: MicroscopeState) {
       };
     }
   });
+
+  // --- Read-only introspection tools ---
+
+  pi.registerTool({
+    name: "microscope_get_state",
+    label: "Get Full State",
+    description: "Get the complete game state including players, palette, timeline, round, and phase information.",
+    parameters: Type.Object({}),
+    async execute() {
+      const s = state.getState();
+
+      const periods = s.cards.filter(c => c.type === "period") as Period[];
+      const events = s.cards.filter(c => c.type === "event") as Event[];
+      const scenes = s.cards.filter(c => c.type === "scene") as Scene[];
+
+      const paletteYes = s.palette.filter(e => e.type === "yes");
+      const paletteNo = s.palette.filter(e => e.type === "no");
+
+      const stateSummary = {
+        version: s.version,
+        bigPicture: s.bigPicture,
+        phase: s.phase,
+        round: s.round,
+        focus: s.focus ? { text: s.focus.text, setBy: s.focus.setBy } : null,
+        currentPlayerIndex: s.currentPlayerIndex,
+        currentLensIndex: s.currentLensIndex,
+        players: s.players.map(p => ({
+          name: p.name,
+          isHuman: p.isHuman,
+          model: p.model,
+          stats: p.stats
+        })),
+        palette: {
+          yes: paletteYes.map(e => e.text),
+          no: paletteNo.map(e => e.text)
+        },
+        timeline: {
+          periods: periods.map(p => ({
+            id: p.id,
+            name: p.name,
+            tone: p.tone,
+            order: p.order,
+            events: events.filter(e => (e as Event).parentId === p.id).map(e => ({
+              id: e.id,
+              name: e.name,
+              tone: e.tone,
+              scenes: scenes.filter(sc => (sc as Scene).parentId === e.id).map(sc => ({
+                question: (sc as Scene).question,
+                answer: (sc as Scene).answer
+              }))
+            }))
+          }))
+        }
+      };
+
+      return {
+        content: [{ type: "text", text: JSON.stringify(stateSummary, null, 2) }]
+      };
+    }
+  });
+
+  pi.registerTool({
+    name: "microscope_list_players",
+    label: "List Players",
+    description: "List all players in the game, including their model assignments and statistics.",
+    parameters: Type.Object({}),
+    async execute() {
+      const s = state.getState();
+
+      const output = `PLAYERS\n` +
+        `${"=".repeat(40)}\n` +
+        s.players.map(p => {
+          const modelInfo = p.model ? `${p.model.provider}/${p.modelId}` : "(no model assigned)";
+          const info = `${p.name}${p.isHuman ? " (Human)" : ` (AI - ${modelInfo})`}`;
+          const stats = `Cards: ${p.stats.cardsCreated} | ☀${p.stats.lightCards} 🌑${p.stats.darkCards} | Periods: ${p.stats.periods} | Events: ${p.stats.events} | Scenes: ${p.stats.scenes}`;
+          return `${info}\n  ${stats}${p.personality ? ` | Personality: ${p.personality}` : ""}`;
+        }).join("\n") + `\n`;
+
+      return {
+        content: [{ type: "text", text: output }]
+      };
+    }
+  });
+
+  pi.registerTool({
+    name: "microscope_get_palette",
+    label: "Get Palette",
+    description: "Get all palette entries organized by type (yes/no).",
+    parameters: Type.Object({}),
+    async execute() {
+      const s = state.getState();
+
+      const output = `PALETTE\n` +
+        `${"=".repeat(40)}\n` +
+        `YES (${s.palette.filter(e => e.type === "yes").length}):\n` +
+        s.palette.filter(e => e.type === "yes").map(e => `  - ${e.text} (by ${e.addedBy})`).join("\n") +
+        `\n\nNO (${s.palette.filter(e => e.type === "no").length}):\n` +
+        s.palette.filter(e => e.type === "no").map(e => `  - ${e.text} (by ${e.addedBy})`).join("\n") +
+        `\n`;
+
+      return {
+        content: [{ type: "text", text: output }]
+      };
+    }
+  });
+
+  pi.registerTool({
+    name: "microscope_get_scene",
+    label: "Get Current Scene",
+    description: "Get details of the currently active scene (if any), including question, characters, dialogue, and tone.",
+    parameters: Type.Object({}),
+    async execute() {
+      const s = state.getState();
+
+      if (s.phase !== "scene_roleplay") {
+        return {
+          content: [{ type: "text", text: "No scene is currently active. Phase: " + s.phase }]
+        };
+      }
+
+      const activeScene = (s.cards.filter(c => c.type === "scene") as Scene[]).pop();
+      if (!activeScene) {
+        return {
+          content: [{ type: "text", text: "No active scene found in scene_roleplay phase." }]
+        };
+      }
+
+      const output = `SCENE\n` +
+        `${"=".repeat(40)}\n` +
+        `Question: ${activeScene.question}\n` +
+        `Tone: ${activeScene.tone}\n` +
+        `Answer: ${activeScene.answer || "(pending)"}\n` +
+        `Location: ${activeScene.location || "(none)"}\n` +
+        `Characters:\n` +
+        (activeScene.characters?.length > 0
+          ? activeScene.characters.map(c => `  - ${c.name} (played by ${c.playedBy})${c.description ? ` - ${c.description}` : ""}`).join("\n")
+          : "  (none set)") + "\n" +
+        `Dialogue (${activeScene.dialogue?.length || 0} lines):\n` +
+        (activeScene.dialogue?.map(d => `  ${d.character}: ${d.text} (by ${d.playedBy})`).join("\n") || "  (none)") + "\n";
+
+      return {
+        content: [{ type: "text", text: output }]
+      };
+    }
+  });
 }
