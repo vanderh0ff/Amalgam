@@ -30,6 +30,9 @@ export class MicroscopeState {
       phase: "setup_big_picture",
       history: [],
       arenaMode: false,
+      firstPeriod: null,
+      lastPeriod: null,
+      defaultModel: null,
     };
   }
 
