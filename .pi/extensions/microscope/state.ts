@@ -268,7 +268,9 @@ export class MicroscopeState {
   public addDialogue(character: string, text: string): void {
     const cards = [...this.state.cards];
     const sceneIdx = cards.findLastIndex(c => c.type === "scene");
-    if (sceneIdx === -1) return;
+    if (sceneIdx === -1) {
+      throw new Error("Cannot add dialogue: no active scene. Start a scene with 'microscope_start_scene' first.");
+    }
 
     const scene = cards[sceneIdx] as Scene;
     scene.dialogue.push({
@@ -283,7 +285,9 @@ export class MicroscopeState {
   public setSceneCharacters(characters: { name: string; playedBy: string; description?: string }[]): void {
     const cards = [...this.state.cards];
     const sceneIdx = cards.findLastIndex(c => c.type === "scene");
-    if (sceneIdx === -1) return;
+    if (sceneIdx === -1) {
+      throw new Error("Cannot set scene characters: no active scene. Start a scene with 'microscope_start_scene' first.");
+    }
 
     const scene = cards[sceneIdx] as Scene;
     scene.characters = characters;
@@ -293,7 +297,9 @@ export class MicroscopeState {
   public endScene(answer: string): void {
     const cards = [...this.state.cards];
     const sceneIdx = cards.findLastIndex(c => c.type === "scene");
-    if (sceneIdx === -1) return;
+    if (sceneIdx === -1) {
+      throw new Error("Cannot end scene: no active scene. Start a scene with 'microscope_start_scene' first.");
+    }
 
     const scene = cards[sceneIdx] as Scene;
     scene.answer = answer;
@@ -360,6 +366,12 @@ export class MicroscopeState {
       currentPlayerIndex: this.state.currentPlayerIndex,
       currentLensIndex: this.state.currentLensIndex,
       players: JSON.parse(JSON.stringify(this.state.players)),
+      arenaMode: this.state.arenaMode,
+      bigPicture: this.state.bigPicture,
+      firstPeriod: JSON.parse(JSON.stringify(this.state.firstPeriod)),
+      lastPeriod: JSON.parse(JSON.stringify(this.state.lastPeriod)),
+      palette: JSON.parse(JSON.stringify(this.state.palette)),
+      defaultModel: JSON.parse(JSON.stringify(this.state.defaultModel)),
     };
     this.undoStack.push(snapshot);
     // Trim to max depth (keep most recent MAX_UNDO_DEPTH entries)
@@ -386,6 +398,12 @@ export class MicroscopeState {
     this.state.currentPlayerIndex = previous.currentPlayerIndex;
     this.state.currentLensIndex = previous.currentLensIndex;
     this.state.players = previous.players;
+    this.state.arenaMode = previous.arenaMode;
+    this.state.bigPicture = previous.bigPicture;
+    this.state.firstPeriod = previous.firstPeriod;
+    this.state.lastPeriod = previous.lastPeriod;
+    this.state.palette = previous.palette;
+    this.state.defaultModel = previous.defaultModel;
 
     // Persist to session entry so it survives compaction
     this.applyMutation(
@@ -397,6 +415,12 @@ export class MicroscopeState {
         currentPlayerIndex: this.state.currentPlayerIndex,
         currentLensIndex: this.state.currentLensIndex,
         players: this.state.players,
+        arenaMode: this.state.arenaMode,
+        bigPicture: this.state.bigPicture,
+        firstPeriod: this.state.firstPeriod,
+        lastPeriod: this.state.lastPeriod,
+        palette: this.state.palette,
+        defaultModel: this.state.defaultModel,
       },
       true
     );
